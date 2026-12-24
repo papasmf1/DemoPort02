@@ -1,0 +1,330 @@
+{
+  "generated_at": "2026-12-24T02:21:51+00:00",
+  "start_requested": "2000-01-01",
+  "source": "yfinance (yf.download, auto_adjust=False)",
+  "tickers": {
+    "SPY": {
+      "rows": 6785,
+      "first_date": "2000-01-03",
+      "last_date": "2026-12-23",
+      "source": "yfinance",
+      "fetched_at": "2026-12-24T02:37:52.172946+00:00",
+      "errors": []
+    },
+    "QQQ": {
+      "rows": 6785,
+      "first_date": "2000-01-03",
+      "last_date": "2026-12-23",
+      "source": "yfinance",
+      "fetched_at": "2026-12-24T02:37:50.465841+00:00",
+      "errors": []
+    },
+    "DIA": {
+      "source": "yfinance (yf.download, auto_adjust=False)",
+      "fetched_at": "2026-12-24T02:21:51+00:00",
+      "rows": 6784,
+      "first_date": "2000-01-03",
+      "last_date": "2026-12-22",
+      "errors": []
+    },
+    "IWM": {
+      "source": "yfinance (yf.download, auto_adjust=False)",
+      "fetched_at": "2026-12-24T02:21:51+00:00",
+      "rows": 6683,
+      "first_date": "2000-05-26",
+      "last_date": "2026-12-22",
+      "errors": []
+    },
+    "VTI": {
+      "rows": 6419,
+      "first_date": "2001-06-15",
+      "last_date": "2026-12-23",
+      "source": "yfinance",
+      "fetched_at": "2026-12-24T02:37:53.083028+00:00",
+      "errors": []
+    },
+    "VOO": {
+      "source": "yfinance (yf.download, auto_adjust=False)",
+      "fetched_at": "2026-12-24T02:21:51+00:00",
+      "rows": 4097,
+      "first_date": "2010-09-09",
+      "last_date": "2026-12-22",
+      "errors": []
+    },
+    "EFA": {
+      "rows": 6369,
+      "first_date": "2001-08-27",
+      "last_date": "2026-12-23",
+      "source": "yfinance",
+      "fetched_at": "2026-12-24T02:38:05.931676+00:00",
+      "errors": []
+    },
+    "EEM": {
+      "source": "yfinance (yf.download, auto_adjust=False)",
+      "fetched_at": "2026-12-24T02:21:51+00:00",
+      "rows": 5962,
+      "first_date": "2003-04-14",
+      "last_date": "2026-12-22",
+      "errors": []
+    },
+    "VNQ": {
+      "source": "yfinance (yf.download, auto_adjust=False)",
+      "fetched_at": "2026-12-24T02:21:51+00:00",
+      "rows": 5594,
+      "first_date": "2004-09-29",
+      "last_date": "2026-12-22",
+      "errors": []
+    },
+    "GLD": {
+      "rows": 5559,
+      "first_date": "2004-11-18",
+      "last_date": "2026-12-23",
+      "source": "yfinance",
+      "fetched_at": "2026-12-24T02:38:00.713630+00:00",
+      "errors": []
+    },
+    "TLT": {
+      "rows": 6141,
+      "first_date": "2002-07-30",
+      "last_date": "2026-12-23",
+      "source": "yfinance",
+      "fetched_at": "2026-12-24T02:37:54.796956+00:00",
+      "errors": []
+    },
+    "IEF": {
+      "rows": 6141,
+      "first_date": "2002-07-30",
+      "last_date": "2026-12-23",
+      "source": "yfinance",
+      "fetched_at": "2026-12-24T02:37:58.035725+00:00",
+      "errors": []
+    },
+    "AGG": {
+      "source": "yfinance (yf.download, auto_adjust=False)",
+      "fetched_at": "2026-12-24T02:21:51+00:00",
+      "rows": 5846,
+      "first_date": "2003-09-29",
+      "last_date": "2026-12-22",
+      "errors": []
+    },
+    "BND": {
+      "rows": 4960,
+      "first_date": "2007-04-10",
+      "last_date": "2026-12-23",
+      "source": "yfinance",
+      "fetched_at": "2026-12-24T02:37:53.897941+00:00",
+      "errors": []
+    },
+    "SCHD": {
+      "rows": 3816,
+      "first_date": "2011-10-20",
+      "last_date": "2026-12-23",
+      "source": "yfinance",
+      "fetched_at": "2026-12-24T02:37:51.251109+00:00",
+      "errors": []
+    },
+    "VYM": {
+      "rows": 5056,
+      "first_date": "2006-11-16",
+      "last_date": "2026-12-23",
+      "source": "yfinance",
+      "fetched_at": "2026-12-24T02:38:01.692399+00:00",
+      "errors": []
+    },
+    "XLK": {
+      "rows": 6785,
+      "first_date": "2000-01-03",
+      "last_date": "2026-12-23",
+      "source": "yfinance",
+      "fetched_at": "2026-12-24T02:38:04.095685+00:00",
+      "errors": []
+    },
+    "XLF": {
+      "source": "yfinance (yf.download, auto_adjust=False)",
+      "fetched_at": "2026-12-24T02:21:51+00:00",
+      "rows": 6784,
+      "first_date": "2000-01-03",
+      "last_date": "2026-12-22",
+      "errors": []
+    },
+    "XLE": {
+      "source": "yfinance (yf.download, auto_adjust=False)",
+      "fetched_at": "2026-12-24T02:21:51+00:00",
+      "rows": 6784,
+      "first_date": "2000-01-03",
+      "last_date": "2026-12-22",
+      "errors": []
+    },
+    "XLV": {
+      "source": "yfinance (yf.download, auto_adjust=False)",
+      "fetched_at": "2026-12-24T02:21:51+00:00",
+      "rows": 6784,
+      "first_date": "2000-01-03",
+      "last_date": "2026-12-22",
+      "errors": []
+    },
+    "XLY": {
+      "source": "yfinance (yf.download, auto_adjust=False)",
+      "fetched_at": "2026-12-24T02:21:51+00:00",
+      "rows": 6784,
+      "first_date": "2000-01-03",
+      "last_date": "2026-12-22",
+      "errors": []
+    },
+    "XLP": {
+      "source": "yfinance (yf.download, auto_adjust=False)",
+      "fetched_at": "2026-12-24T02:21:51+00:00",
+      "rows": 6784,
+      "first_date": "2000-01-03",
+      "last_date": "2026-12-22",
+      "errors": []
+    },
+    "XLI": {
+      "source": "yfinance (yf.download, auto_adjust=False)",
+      "fetched_at": "2026-12-24T02:21:51+00:00",
+      "rows": 6784,
+      "first_date": "2000-01-03",
+      "last_date": "2026-12-22",
+      "errors": []
+    },
+    "XLU": {
+      "source": "yfinance (yf.download, auto_adjust=False)",
+      "fetched_at": "2026-12-24T02:21:51+00:00",
+      "rows": 6784,
+      "first_date": "2000-01-03",
+      "last_date": "2026-12-22",
+      "errors": []
+    },
+    "XLB": {
+      "source": "yfinance (yf.download, auto_adjust=False)",
+      "fetched_at": "2026-12-24T02:21:51+00:00",
+      "rows": 6784,
+      "first_date": "2000-01-03",
+      "last_date": "2026-12-22",
+      "errors": []
+    },
+    "AAPL": {
+      "source": "yfinance (yf.download, auto_adjust=False)",
+      "fetched_at": "2026-12-24T02:21:51+00:00",
+      "rows": 6784,
+      "first_date": "2000-01-03",
+      "last_date": "2026-12-22",
+      "errors": []
+    },
+    "MSFT": {
+      "source": "yfinance (yf.download, auto_adjust=False)",
+      "fetched_at": "2026-12-24T02:21:51+00:00",
+      "rows": 6784,
+      "first_date": "2000-01-03",
+      "last_date": "2026-12-22",
+      "errors": []
+    },
+    "AMZN": {
+      "source": "yfinance (yf.download, auto_adjust=False)",
+      "fetched_at": "2026-12-24T02:21:51+00:00",
+      "rows": 6784,
+      "first_date": "2000-01-03",
+      "last_date": "2026-12-22",
+      "errors": []
+    },
+    "GOOGL": {
+      "source": "yfinance (yf.download, auto_adjust=False)",
+      "fetched_at": "2026-12-24T02:21:51+00:00",
+      "rows": 5622,
+      "first_date": "2004-08-19",
+      "last_date": "2026-12-22",
+      "errors": []
+    },
+    "NVDA": {
+      "rows": 6785,
+      "first_date": "2000-01-03",
+      "last_date": "2026-12-23",
+      "source": "yfinance",
+      "fetched_at": "2026-12-24T02:38:04.946962+00:00",
+      "errors": []
+    },
+    "META": {
+      "source": "yfinance (yf.download, auto_adjust=False)",
+      "fetched_at": "2026-12-24T02:21:51+00:00",
+      "rows": 3670,
+      "first_date": "2012-05-18",
+      "last_date": "2026-12-22",
+      "errors": []
+    },
+    "BRK-B": {
+      "source": "yfinance (yf.download, auto_adjust=False)",
+      "fetched_at": "2026-12-24T02:21:51+00:00",
+      "rows": 6784,
+      "first_date": "2000-01-03",
+      "last_date": "2026-12-22",
+      "errors": []
+    },
+    "JPM": {
+      "source": "yfinance (yf.download, auto_adjust=False)",
+      "fetched_at": "2026-12-24T02:21:51+00:00",
+      "rows": 6784,
+      "first_date": "2000-01-03",
+      "last_date": "2026-12-22",
+      "errors": []
+    },
+    "JNJ": {
+      "source": "yfinance (yf.download, auto_adjust=False)",
+      "fetched_at": "2026-12-24T02:21:51+00:00",
+      "rows": 6784,
+      "first_date": "2000-01-03",
+      "last_date": "2026-12-22",
+      "errors": []
+    },
+    "XOM": {
+      "source": "yfinance (yf.download, auto_adjust=False)",
+      "fetched_at": "2026-12-24T02:21:51+00:00",
+      "rows": 6784,
+      "first_date": "2000-01-03",
+      "last_date": "2026-12-22",
+      "errors": []
+    },
+    "QLD": {
+      "rows": 5160,
+      "first_date": "2006-06-21",
+      "last_date": "2026-12-23",
+      "source": "yfinance",
+      "fetched_at": "2026-12-24T02:37:44.903344+00:00",
+      "errors": []
+    },
+    "JPEQ": {
+      "rows": 0,
+      "errors": [
+        "no rows"
+      ]
+    },
+    "TSLA": {
+      "rows": 4148,
+      "first_date": "2010-06-29",
+      "last_date": "2026-12-23",
+      "source": "yfinance",
+      "fetched_at": "2026-12-24T02:37:46.975253+00:00",
+      "errors": []
+    },
+    "ARKX": {
+      "rows": 1441,
+      "first_date": "2021-03-30",
+      "last_date": "2026-12-22",
+      "source": "yfinance",
+      "fetched_at": "2026-12-24T02:37:48.626733+00:00",
+      "errors": []
+    },
+    "BOTZ": {
+      "rows": 2584,
+      "first_date": "2016-09-13",
+      "last_date": "2026-12-22",
+      "source": "yfinance",
+      "fetched_at": "2026-12-24T02:37:49.527682+00:00",
+      "errors": []
+    }
+  },
+  "summary": {
+    "total": 35,
+    "ok": 35,
+    "failed": []
+  }
+}

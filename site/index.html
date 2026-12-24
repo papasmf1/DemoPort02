@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>미국 ETF 백테스트 | ETF Lab</title>
+<link rel="stylesheet" href="style.css">
+<script defer src="data.js"></script>
+<script defer src="engine.js"></script>
+<script defer src="app.js"></script>
+</head>
+<body>
+<header><div class="wrap">
+<svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true"><path fill="#43e2be" d="M1 27V17l8-5v15zm11 0V12l8-5v20zm11 0V7l8-5v25z"/></svg>
+<strong>ETF Lab</strong><span class="subtitle">미국 ETF 백테스트</span>
+<span id="status"></span><button id="help">ⓘ 계산 기준</button>
+</div></header>
+<main class="wrap">
+<form id="settings">
+<div class="heading"><h2><svg viewBox="0 0 24 24"><path d="M3 7h4m4 0h10M3 17h10m4 0h4"/><circle cx="9" cy="7" r="2.3"/><circle cx="15" cy="17" r="2.3"/></svg>투자 설정</h2><button type="button" id="reset-btn">↺ 초기화</button></div>
+<fieldset><legend>포트폴리오</legend>
+<div id="presets"><button type="button">60 / 40</button><button type="button">S&amp;P 500</button><button type="button">나스닥 100</button></div>
+<div id="assets"></div>
+<button type="button" id="add">＋ 종목 추가</button>
+<div id="bar"></div><div class="between">비중 합계<b id="sum"></b></div>
+</fieldset>
+<fieldset><legend>투자 조건</legend>
+<div class="fields">
+<label>시작일<input type="date" id="start" required></label>
+<label>종료일<input type="date" id="end" required></label>
+<label>초기 투자금<span class="money"><input id="initial" type="number" required min="0.01" step="0.01" value="10000"></span></label>
+<label>월 적립금<span class="money"><input id="monthly" type="number" min="0" step="0.01" value="0"></span></label>
+<label>리밸런싱<select id="interval"><option value="0">없음</option><option value="1">매월</option><option value="3">분기별</option><option value="12" selected>매년</option></select></label>
+<label>벤치마크<select id="benchmark"></select></label>
+</div></fieldset>
+<p role="alert" id="error"></p>
+<button id="run"><svg viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M6 3l15 9-15 9z"/></svg>백테스트 실행</button>
+</form>
+<section id="results" hidden>
+<div class="heading"><h1>백테스트 결과</h1><span id="range"></span><button id="download"><svg viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5"/></svg>CSV 저장</button></div>
+<div id="note" role="status"></div>
+<article id="growth">
+<div class="between"><h2>자산 가치 추이</h2><small>단위 USD</small></div>
+<div class="summary"><div><strong id="balance"></strong> <b id="gain"></b></div><div class="legend"><span>포트폴리오</span><span class="comparison"></span></div></div>
+<div id="plot" tabindex="0" aria-label="자산 가치 차트. 좌우 방향키로 거래일별 금액을 확인하세요."><svg id="chart" aria-hidden="true"></svg><div id="tooltip" hidden></div></div>
+<div class="totals"><span>총 투자원금 <b id="paid"></b></span><span>투자 손익 <b id="profit"></b></span><span>벤치마크 <b id="reference"></b></span></div>
+</article>
+<article><div class="between"><h2>주요 성과 지표</h2><small id="versus"></small></div><div id="metrics"></div></article>
+<article><h2>연도별 수익률</h2><div class="scroll"><table><thead><tr><th>연도</th><th>포트폴리오</th><th class="comparison"></th><th>수익률 차이</th><th>기말 자산</th></tr></thead><tbody id="years"></tbody></table></div><small>첫해와 마지막 해는 실제 투자 기간만 반영합니다.</small></article>
+</section>
+</main>
+<footer>과거 데이터 기반 시뮬레이션이며 미래 수익을 보장하지 않습니다. 세금·수수료·환율 미반영.</footer>
+<dialog id="guide"><div class="heading"><h2>계산 기준</h2><button aria-label="닫기">✕</button></div>
+<p>종목과 벤치마크의 공통 기간에서 조정 종가로 소수점 매매합니다. 선택한 종목 중 하나라도 거래한 날을 사용하고, 결측 가격은 직전 종가로 유지합니다.</p>
+<p>첫날 종가로 투자하고 다음 달부터 매월 첫 거래일 종가로 목표 비중에 따라 추가 매수합니다. 리밸런싱은 해당 월·분기·연도의 첫 거래일 종가에 적립금을 포함해 진행합니다. 벤치마크도 같은 금액을 납입합니다.</p>
+<p>총수익률과 연도별 수익률은 입금 전 일별 수익률을 복리로 연결합니다. 연복리수익률(CAGR)은 실제 경과 일수와 연 365.25일을 적용합니다. 최대낙폭(MDD)은 누적 수익 지수의 고점 대비 최대 하락률입니다.</p>
+<p>연간 변동성은 일별 표본 표준편차에 √252를 곱합니다. 샤프지수는 일평균 수익률을 일별 표준편차로 나눈 뒤 √252를 곱합니다. 무위험수익률은 0이며 변동성이 없으면 —로 표시합니다.</p></dialog>
+</body></html>
