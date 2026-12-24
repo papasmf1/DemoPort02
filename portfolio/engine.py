@@ -4,7 +4,9 @@ from dataclasses import dataclass, field
 import numpy as np
 import pandas as pd
 
-from .config import BENCHMARK, INITIAL_CAPITAL_KRW, SCENARIOS
+from datetime import date
+
+from .config import BENCHMARK, END_DATE, INITIAL_CAPITAL_KRW, PROXIES, SCENARIOS
 from .data import build_price_table
 
 TRADING_DAYS = 252
@@ -18,6 +20,8 @@ class Result:
     value: pd.Series                  # portfolio value (KRW) per trading day
     metrics: dict = field(default_factory=dict)
     annual: pd.Series = field(default_factory=pd.Series)  # calendar-year returns
+    status: str = "ok"                # "ok", or the reason the scenario could not run
+    proxies: list = field(default_factory=list)  # holdings using a pre-inception proxy
 
 
 def rebalance_dates(index: pd.DatetimeIndex, freq: str) -> list:
@@ -99,37 +103,68 @@ def annual_returns(value: pd.Series) -> pd.Series:
     return out
 
 
-def run_scenarios(scenarios=None, capital: float = INITIAL_CAPITAL_KRW,
-                  start: str | None = None, end: str | None = None,
-                  include_benchmark: bool = True) -> dict:
-    """Run the given scenarios (default: all) plus the SPY benchmark. Returns {id: Result}."""
-    from .config import END_DATE, START_DATE
-    scenarios = scenarios or SCENARIOS
-    start = start or START_DATE
-    end = end or END_DATE
-    all_tickers = set()
-    for sc in scenarios:
-        all_tickers |= set(sc["weights"])
-    all_tickers.add(BENCHMARK)
-    prices = build_price_table(all_tickers, start=start, end=end)
+def horizon_start(years: int, end: str = END_DATE) -> str:
+    """Calendar start date for an N-year horizon ending at `end`."""
+    e = date.fromisoformat(end)
+    try:
+        s = e.replace(year=e.year - years)
+    except ValueError:  # Feb 29
+        s = e.replace(year=e.year - years, day=28)
+    return s.isoformat()
 
+
+def proxies_in_use(tickers, start: str) -> list:
+    """Holdings whose returns at `start` come (partly) from a proxy."""
+    out = []
+    t0 = pd.Timestamp(start)
+    for t in sorted(tickers):
+        if t in PROXIES:
+            source, until = PROXIES[t]
+            if until is None or pd.Timestamp(until) > t0:
+                out.append(f"{t} <- {source}")
+    return out
+
+
+def run_scenarios(scenarios=None, capital: float = INITIAL_CAPITAL_KRW,
+                  start: str = None, end: str = END_DATE, years: int = None,
+                  include_benchmark: bool = True, tolerance_days: int = 7) -> dict:
+    """Run scenarios over [start, end] (or `years` back from end). Returns {id: Result}.
+
+    A scenario is marked status != "ok" when its holdings do not all have data (or proxies)
+    at the start date; such a scenario has no value series.
+    """
+    scenarios = scenarios if scenarios is not None else SCENARIOS
+    if start is None:
+        if years is None:
+            raise ValueError("give start or years")
+        start = horizon_start(years, end)
+    cache: dict = {}
     results = {}
+
+    def _run(sc_id, name, group, weights, rebalance):
+        tickers = set(weights) | {BENCHMARK}
+        table = build_price_table(tickers, start, end, cache=cache)
+        proxies = proxies_in_use(weights, start)
+        if table.empty or (pd.Timestamp(table.index[0]) - pd.Timestamp(start)).days > tolerance_days:
+            first = table.index[0].date().isoformat() if not table.empty else "없음"
+            return Result(sc_id, name, group, None, status=f"데이터 부족 (첫 거래일 {first})", proxies=proxies)
+        v = simulate(table, weights, rebalance, capital)
+        return Result(sc_id, name, group, v, metrics_for(v), annual_returns(v), "ok", proxies)
+
     for sc in scenarios:
-        v = simulate(prices, sc["weights"], sc["rebalance"], capital)
-        results[sc["id"]] = Result(sc["id"], sc["name"], sc["group"], v, metrics_for(v), annual_returns(v))
+        results[sc["id"]] = _run(sc["id"], sc["name"], sc["group"], sc["weights"], sc["rebalance"])
     if include_benchmark:
-        v = simulate(prices, {BENCHMARK: 100}, "none", capital)
-        results["BM"] = Result("BM", "벤치마크 SPY 보유", "벤치마크", v, metrics_for(v), annual_returns(v))
+        results["BM"] = _run("BM", "벤치마크 SPY 보유", "벤치마크", {BENCHMARK: 100}, "none")
     return results
 
 
 def summary_table(results: dict) -> pd.DataFrame:
     rows = {}
     for rid, r in results.items():
-        rows[f"{rid} {r.name}"] = r.metrics
-    df = pd.DataFrame(rows).T
-    return df
+        if r.status == "ok":
+            rows[f"{rid} {r.name}"] = r.metrics
+    return pd.DataFrame(rows).T
 
 
 def annual_table(results: dict) -> pd.DataFrame:
-    return pd.DataFrame({f"{r.id} {r.name}": r.annual for r in results.values()}).T
+    return pd.DataFrame({f"{r.id} {r.name}": r.annual for r in results.values() if r.status == "ok"}).T

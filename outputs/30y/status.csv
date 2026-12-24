@@ -1,0 +1,15 @@
+﻿id,name,status,proxies
+S00,사용자 포트폴리오,ok,ARKX <- QQQ; BOTZ <- QQQ; JPEQ <- SPY; QLD <- LEV2:QQQ; QQQ <- IXIC; SCHD <- VYM; TSLA <- QQQ
+C1,보수 A: 채권 중심 + 금,데이터 부족 (첫 거래일 2000-08-31),BND <- AGG; GLD <- GC; VTI <- SPY
+C2,보수 B: 배당 + 중기 국채,데이터 부족 (첫 거래일 2000-08-31),BND <- AGG; GLD <- GC; IEF <- BOND:7.5; SCHD <- VYM
+C3,보수 C: 배당 + 장기 국채 + 현금,ok,BND <- AGG; TLT <- BOND:17; VYM <- SPY
+C4,보수 D: 단기국채 + 금 + 물가채,데이터 부족 (첫 거래일 2000-08-31),BIL <- SHY; IAU <- GC; SHY <- BOND:1.9; TIP <- BOND:6
+M1,중도 A: 전체시장 + 채권,데이터 부족 (첫 거래일 2000-08-31),BND <- AGG; GLD <- GC; SCHD <- VYM; VTI <- SPY
+M2,중도 B: 대형주 + 나스닥 + 채권,데이터 부족 (첫 거래일 2000-08-31),BND <- AGG; GLD <- GC; QQQ <- IXIC
+M3,중도 C: 전체시장 + 배당 + 나스닥,ok,BND <- AGG; QQQ <- IXIC; SCHD <- VYM; VTI <- SPY
+M4,중도 D: 배당성장 + 회사채 + 대형주,ok,LQD <- BOND:8; VIG <- SPY
+A1,공격 A: 나스닥 2배 중심,ok,QLD <- LEV2:QQQ; QQQ <- IXIC
+A2,공격 B: 테슬라·엔비디아 포함,ok,NVDA <- IXIC; QLD <- LEV2:QQQ; QQQ <- IXIC; TSLA <- QQQ
+A3,공격 C: 테마 집중 (기술·AI·우주),ok,ARKX <- QQQ; BOTZ <- QQQ; QLD <- LEV2:QQQ; XLK <- SPY
+A4,공격 D: 소형주·성장주 + 2배,ok,IWM <- SPY; QLD <- LEV2:QQQ; VUG <- SPYG
+BM,벤치마크 SPY 보유,ok,
